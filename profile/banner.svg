@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" fill="none">
+  <rect width="1200" height="280" rx="16" fill="#09070E"/>
+  <rect x="1" y="1" width="1198" height="278" rx="15" stroke="#1F1B2E" stroke-width="2"/>
+  <defs>
+    <linearGradient id="accent-line" x1="88" y1="0" x2="480" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF3B8D"/>
+      <stop offset="100%" stop-color="#2DE2E6"/>
+    </linearGradient>
+    <linearGradient id="mark-grad" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF3B8D"/>
+      <stop offset="100%" stop-color="#2DE2E6"/>
+    </linearGradient>
+  </defs>
+  <!-- Waterline ripples on right -->
+  <path d="M760 198 C820 184, 880 212, 940 198 C1000 184, 1060 212, 1120 198" stroke="#2DE2E6" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M800 218 C855 206, 910 230, 965 218 C1020 206, 1075 230, 1130 218" stroke="#FF3B8D" stroke-opacity="0.18" stroke-width="2" stroke-linecap="round"/>
+  <!-- Zero-stone mark -->
+  <ellipse cx="144" cy="140" rx="42" ry="56" stroke="url(#mark-grad)" stroke-width="8"/>
+  <ellipse cx="144" cy="140" rx="22" ry="34" fill="#09070E" stroke="#2DE2E6" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Wordmark and tagline -->
+  <text x="224" y="138" font-family="SF Mono, Fira Code, JetBrains Mono, monospace" font-size="68" font-weight="700" letter-spacing="4" fill="#E8E6ED">0ttr</text>
+  <rect x="226" y="156" width="180" height="3" rx="1.5" fill="url(#accent-line)"/>
+  <text x="226" y="192" font-family="Inter, Helvetica Neue, Segoe UI, sans-serif" font-size="22" font-weight="400" fill="#8A8694">Small software studio building developer tools, memory systems, and automation.</text>
+</svg>
