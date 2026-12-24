@@ -1,24 +1,66 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" fill="none">
-  <rect width="1200" height="280" rx="16" fill="#09070E"/>
-  <rect x="1" y="1" width="1198" height="278" rx="15" stroke="#1F1B2E" stroke-width="2"/>
   <defs>
-    <linearGradient id="accent-line" x1="88" y1="0" x2="480" y2="0" gradientUnits="userSpaceOnUse">
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1200" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09070E"/>
+      <stop offset="100%" stop-color="#0F0D16"/>
+    </linearGradient>
+    <linearGradient id="accent-line" x1="224" y1="0" x2="460" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FF3B8D"/>
       <stop offset="100%" stop-color="#2DE2E6"/>
     </linearGradient>
-    <linearGradient id="mark-grad" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+    <linearGradient id="otter-grad" x1="16" y1="22" x2="46" y2="42" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FF3B8D"/>
       <stop offset="100%" stop-color="#2DE2E6"/>
     </linearGradient>
+    <linearGradient id="ripple-grad" x1="19" y1="39" x2="43" y2="41" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF3B8D"/>
+      <stop offset="60%" stop-color="#2DE2E6"/>
+    </linearGradient>
+    <radialGradient id="glow-coral" cx="14%" cy="10%" r="36%">
+      <stop offset="0%" stop-color="#FF3B8D" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FF3B8D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-cyan" cx="88%" cy="85%" r="40%">
+      <stop offset="0%" stop-color="#2DE2E6" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#2DE2E6" stop-opacity="0"/>
+    </radialGradient>
   </defs>
+
+  <!-- Card background -->
+  <rect width="1200" height="280" rx="16" fill="url(#bg-grad)"/>
+  <rect width="1200" height="280" rx="16" fill="url(#glow-coral)"/>
+  <rect width="1200" height="280" rx="16" fill="url(#glow-cyan)"/>
+  <rect x="1" y="1" width="1198" height="278" rx="15" stroke="#1F1B2E" stroke-width="2"/>
+
+  <!-- Subtle top accent bar -->
+  <rect x="64" y="0" width="220" height="3" rx="1.5" fill="url(#accent-line)"/>
+
   <!-- Waterline ripples on right -->
-  <path d="M760 198 C820 184, 880 212, 940 198 C1000 184, 1060 212, 1120 198" stroke="#2DE2E6" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M800 218 C855 206, 910 230, 965 218 C1020 206, 1075 230, 1130 218" stroke="#FF3B8D" stroke-opacity="0.18" stroke-width="2" stroke-linecap="round"/>
-  <!-- Zero-stone mark -->
-  <ellipse cx="144" cy="140" rx="42" ry="56" stroke="url(#mark-grad)" stroke-width="8"/>
-  <ellipse cx="144" cy="140" rx="22" ry="34" fill="#09070E" stroke="#2DE2E6" stroke-opacity="0.35" stroke-width="2"/>
+  <path d="M770 198 C830 184, 890 212, 950 198 C1010 184, 1070 212, 1130 198" stroke="#2DE2E6" stroke-opacity="0.24" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M810 218 C865 206, 920 230, 975 218 C1030 206, 1085 230, 1140 218" stroke="#FF3B8D" stroke-opacity="0.20" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Official 0ttr mark in dark badge -->
+  <rect x="76" y="76" width="128" height="128" rx="24" fill="#09070E" stroke="#221E32" stroke-width="2"/>
+  <g transform="translate(84, 84) scale(1.75)">
+    <g transform="translate(-9.5 -8.9) scale(1.28)">
+      <path
+        d="M 16.5 33.2 C 21.5 33.6, 24.4 31.2, 26.8 26.8 C 29.2 22.3, 32.8 20.1, 37.5 20.3 C 41.2 20.5, 43.3 21.8, 44.7 23.1 C 45.7 23.9, 47.2 23.8, 48.0 24.8 C 48.8 25.9, 48.4 28.1, 46.7 29.3 C 44.9 30.5, 42.1 30.3, 40.0 31.6 C 37.8 33.0, 36.0 35.8, 33.8 38.4"
+        stroke="url(#otter-grad)"
+        stroke-width="3.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M 20.2 39.8 C 23.8 43.2, 31.6 44.4, 37.9 42.6 C 41.7 41.5, 43.8 38.9, 41.8 36.6"
+        stroke="url(#ripple-grad)"
+        stroke-width="2.9"
+        stroke-linecap="round"
+      />
+    </g>
+  </g>
+
   <!-- Wordmark and tagline -->
-  <text x="224" y="138" font-family="SF Mono, Fira Code, JetBrains Mono, monospace" font-size="68" font-weight="700" letter-spacing="4" fill="#E8E6ED">0ttr</text>
-  <rect x="226" y="156" width="180" height="3" rx="1.5" fill="url(#accent-line)"/>
-  <text x="226" y="192" font-family="Inter, Helvetica Neue, Segoe UI, sans-serif" font-size="22" font-weight="400" fill="#8A8694">Small software studio building developer tools, memory systems, and automation.</text>
+  <text x="236" y="138" font-family="SF Mono, Fira Code, JetBrains Mono, monospace" font-size="68" font-weight="700" letter-spacing="4" fill="#E8E6ED">0ttr</text>
+  <rect x="238" y="156" width="196" height="3" rx="1.5" fill="url(#accent-line)"/>
+  <text x="238" y="194" font-family="Inter, Helvetica Neue, Segoe UI, sans-serif" font-size="22" font-weight="400" fill="#8A8694">Small software and games studio building local-first tools and open-source software.</text>
 </svg>
