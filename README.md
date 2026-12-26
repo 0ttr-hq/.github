@@ -6,6 +6,8 @@ Organization profile, brand assets, and shared community defaults for [0ttr-hq](
 
 - `profile/README.md`: Rendered on the `0ttr-hq` GitHub organization overview page.
 - `profile/banner.svg`: Header banner using the 0ttr otter-wave mark and Void (`#09070E`), Cyan (`#2DE2E6`), and Coral (`#FF3B8D`) palette.
+- `CONTRIBUTING.md`: Shared contribution, documentation, PR quality, and naming guidelines inherited by `0ttr-hq` repositories.
+- `CODE_OF_CONDUCT.md`: Default code of conduct inherited by `0ttr-hq` repositories.
 - `SECURITY.md`: Default security reporting policy inherited by `0ttr-hq` repositories.
 - `assets/0ttr-avatar.png`: 512x512 organization avatar for GitHub org settings.
 - `assets/0ttr-mark.svg`: Vector studio mark.
