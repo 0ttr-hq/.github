@@ -1,0 +1,106 @@
+name: Public Brand and Leak Gate
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: "Ref of 0ttr-hq/.github scripts to use"
+        required: false
+        type: string
+        default: "main"
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-brand-gate-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  brand-and-leak-gate:
+    name: Brand lint and internal leak gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Checkout shared gate scripts
+        if: github.repository != '0ttr-hq/.github'
+        uses: actions/checkout@v4
+        with:
+          repository: 0ttr-hq/.github
+          ref: ${{ inputs.ref || 'main' }}
+          sparse-checkout: .github/scripts
+          sparse-checkout-cone-mode: false
+          path: .brand-gate-tools
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run internal leak gate and brand lint
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_BASE_REF: ${{ github.base_ref }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          if [ "$GITHUB_REPOSITORY" = "0ttr-hq/.github" ]; then
+            TOOLS_DIR=".github/scripts"
+          else
+            TOOLS_DIR=".brand-gate-tools/.github/scripts"
+          fi
+
+          RULES_FILE="$TOOLS_DIR/brand-rules.public.json"
+          BRAND_RULES="$RULES_FILE"
+          if [ -f ".brand-lint.json" ]; then
+            BRAND_RULES=".brand-lint.json"
+          fi
+
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ] && [ -n "${GITHUB_BASE_REF:-}" ]; then
+            git fetch --no-tags --depth=0 origin "$GITHUB_BASE_REF" || true
+            if git rev-parse --verify "origin/$GITHUB_BASE_REF" >/dev/null 2>&1; then
+              RANGE="origin/$GITHUB_BASE_REF..HEAD"
+            elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+              RANGE="HEAD~1..HEAD"
+            else
+              RANGE="HEAD"
+            fi
+          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            RANGE="HEAD~1..HEAD"
+          else
+            RANGE="HEAD"
+          fi
+
+          echo "Checking commit range: $RANGE"
+
+          # 1. Internal-vocabulary and hostname leak gate across all changed files/diffs
+          python3 "$TOOLS_DIR/public_leak_check.py" \
+            --rules "$RULES_FILE" \
+            --repo . \
+            --range "$RANGE"
+
+          # 2. Brand voice and style lint on changed Markdown files
+          md_files="$(git log --name-only --diff-filter=ACMR --format='' "$RANGE" -- '*.md' | sort -u || true)"
+          if [ -n "$md_files" ]; then
+            while IFS= read -r md_file; do
+              [ -n "$md_file" ] || continue
+              if [ -f "$md_file" ]; then
+                echo "Brand linting: $md_file"
+                python3 "$TOOLS_DIR/brand_lint.py" "$BRAND_RULES" "$md_file"
+              fi
+            done <<< "$md_files"
+          fi
+
+          echo "Public brand and leak gate passed."
