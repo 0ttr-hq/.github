@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "hash_salt": "0ttr-public-gate-v1",
+  "internal_names": [],
+  "internal_contextual_patterns": [
+    "(?:--(?:assignee|reviewer)\\s+[a]lpha\\b|\\b[a]lpha/[a-z0-9_-]+|/home/[a]lpha\\b|profiles/[a]lpha\\b|\\b[a]lpha\\s+(?:agent|profile|worker)\\b|\\b(?:agent|profile|worker)\\s+[a]lpha\\b|\\b[a]lpha@)"
+  ],
+  "banned_terms": [
+    "leverage",
+    "facilitate",
+    "unpack",
+    "synergy",
+    "elevate",
+    "reimagine",
+    "seamless",
+    "empower",
+    "game-changer",
+    "delve"
+  ],
+  "ban_em_dash": true,
+  "ban_emoji": true,
+  "antithesis_patterns": [
+    "\\bnot\\s+(?:just\\s+|only\\s+|merely\\s+)?[^.,;!?\\n]{1,60},\\s+(?:it's|it is|this is|we're|we are)\\b",
+    "\\bit's\\s+not\\s+about\\s+[^.,;!?\\n]{1,60},\\s+it's\\s+about\\b"
+  ],
+  "ignore_fenced_code_blocks": true,
+  "codes": {
+    "internal_name": "INTERNAL_NAME",
+    "banned_term": "BANNED_TERM",
+    "em_dash": "EM_DASH",
+    "emoji": "EMOJI",
+    "antithesis": "ANTITHESIS"
+  },
+  "internal_name_hashes": [
+    "0dfd0c59fa742162deccba6c",
+    "1a8a3c3bb11e5ea7462b2ca6",
+    "2419f5b1aeeb8b80e770238b",
+    "2dbf75ad2b91d91d999546c3",
+    "46c72716f6bf6bdaad35f4e1",
+    "629153ba2ec626d28679e867",
+    "7724a9a9e94c3fc29a3265ae",
+    "9c86d1ac065ca579441b3286",
+    "b2efbdd68953c3eaaafd9c82",
+    "c218bac79970c89d6be61e39",
+    "daadd8920831e258de48e171",
+    "ec62cf8a37adb400de0a774f"
+  ]
+}
